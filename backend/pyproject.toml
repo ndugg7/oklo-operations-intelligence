@@ -1,0 +1,23 @@
+[project]
+name = "oklo-operations-intelligence"
+version = "1.0.0"
+description = "Independent proof-of-concept business operations, policy intelligence, expense reconciliation, and internal audit readiness platform."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.12",
+    "uvicorn[standard]==0.34.0",
+    "pydantic==2.11.1",
+    "pydantic-settings==2.8.1",
+    "numpy==2.2.4",
+    "scikit-learn==1.6.1",
+    "httpx==0.28.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

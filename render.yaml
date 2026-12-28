@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: oklo-operations-intelligence
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: ENABLE_GEMINI_SYNTHESIS
+        value: "false"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "120"
+      - key: COPILOT_RATE_LIMIT_PER_MINUTE
+        value: "30"
