@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+backend/.venv
+backend/__pycache__
+backend/.pytest_cache
+backend/data/ops_intelligence.db
+backend/data/validation_report.json
+frontend/node_modules
+frontend/dist
+frontend/*.tsbuildinfo
+*.pyc
+*.log
