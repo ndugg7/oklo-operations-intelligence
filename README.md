@@ -4,6 +4,9 @@
 
 - **Creator:** Nandlal Duggirala
 - **Purpose:** Independent proof of concept supporting an application for the **Operations Associate** position at Oklo Inc.
+- **Live Public Demo:** [https://oklo-operations-intelligence.onrender.com](https://oklo-operations-intelligence.onrender.com) *(Render Free Docker Web Service — initial cold start may take ~30–50 seconds after inactivity)*
+- **Health Endpoint:** [https://oklo-operations-intelligence.onrender.com/api/health](https://oklo-operations-intelligence.onrender.com/api/health)
+- **Repository:** [https://github.com/ndugg7/operations-intelligence](https://github.com/ndugg7/operations-intelligence)
 - **Role Reference:** [Oklo Operations Associate Job Description](https://job-boards.greenhouse.io/oklo/jobs/6239167004)
 - **Company Reference:** [oklo.com](https://oklo.com/)
 
@@ -72,12 +75,12 @@ npm run build
 
 ### 3. Single-Container Docker Run
 ```bash
-docker build -t oklo-operations-intelligence .
-docker run -p 10000:10000 oklo-operations-intelligence
+docker build -t operations-intelligence .
+docker run -p 10000:10000 operations-intelligence
 # Health check: http://localhost:10000/api/health
 ```
 
-No external API keys or paid services are required. Optional server-side Gemini synthesis is strictly disabled by default (`ENABLE_GEMINI_SYNTHESIS=false`).
+No external API keys or paid services are required. The Employee Operations Copilot operates transparently in **deterministic hybrid retrieval (Okapi BM25 + TF-IDF cosine) + predefined read-only analytical tools** mode (`ENABLE_GEMINI_SYNTHESIS=false`). Optional server-side Gemini synthesis is disabled by default.
 
 ---
 

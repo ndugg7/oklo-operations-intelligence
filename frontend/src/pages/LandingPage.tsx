@@ -33,7 +33,7 @@ export const LandingPage: React.FC = () => {
             Data Dictionary &amp; Methodology
           </Link>
           <a
-            href="https://github.com/ndugg7/oklo-operations-intelligence"
+            href="https://github.com/ndugg7/operations-intelligence"
             target="_blank"
             rel="noreferrer"
             className="btn btn-secondary"

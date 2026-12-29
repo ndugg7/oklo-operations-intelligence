@@ -57,3 +57,12 @@
   2. **Retrieval Verb Lemmatization (`rag.py`):** Added `"lose"`/`"misplace"` synonym mappings so *"What happens if I lose a corporate card receipt?"* directly retrieves `POL-LRA-021` (Lost Receipt Affidavit) as the primary policy.
   3. **Mid-Word CAPA Title Truncation (`generate_data.py`):** Removed arbitrary 52-character slice so all 75 CAPA titles render cleanly in full.
   4. **Compact Side-by-Side Tables & Mobile Overflow (`index.css`, `OverviewPage`, `RequestsPage`, `AuditPage`):** Added `min-width: 0` grid containment, compact side-by-side table typography, non-wrapping ID/date cells, and missing chart legend on `/requests` to eliminate horizontal page overflow on mobile (`390x844`) and column clipping on desktop (`1440x900`).
+
+---
+
+## 5. Production Render Deployment Verification
+
+- **Live Public URL:** `https://oklo-operations-intelligence.onrender.com`
+- **Repository:** `https://github.com/ndugg7/operations-intelligence` (`main`, public)
+- **Deployment Mode:** Single-container Docker Web Service (`Dockerfile` + `render.yaml`) on Render Free plan (`$0/month`), `ENABLE_GEMINI_SYNTHESIS=false` (zero external API keys required).
+- **Health Check (`/api/health`):** HTTP `200`, `status: "ok"`, `synthetic_data_only: true`, `indexed_chunks: 149`, `employees: 150`, `policies: 25`, `card_transactions: 2000`.
